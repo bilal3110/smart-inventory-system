@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Providers\InventoryService;
 use Illuminate\Database\Eloquent\Model;
 
 class Purchases extends Model
@@ -29,6 +30,10 @@ class Purchases extends Model
         static::saving(function (self $purchase): void {
             $purchase->calculateUnitCost();
             $purchase->calculateKgPerUnit();
+        });
+
+        static::created(function (self $purchase): void {
+            InventoryService::HandlePurchase($purchase);
         });
     }
 

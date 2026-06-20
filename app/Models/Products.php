@@ -20,4 +20,14 @@ class Products extends Model
     {
         return $this->hasMany(Purchases::class);
     }
+
+    function inventory()
+    {
+        return $this->hasOne(Inventory::class);
+    }
+
+    function orders()
+    {
+        return $this->hasMany(Orders::class);
+    }
 }
