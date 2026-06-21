@@ -34,7 +34,7 @@ StockPilot is a web-based inventory MVP for tracking stock movement, recording p
 1. Clone the repository.
 
 	```bash
-	git clone <repository-url>
+	git clone https://github.com/bilal3110/smart-inventory-system.git
 	cd inventory_mvp
 	```
 
