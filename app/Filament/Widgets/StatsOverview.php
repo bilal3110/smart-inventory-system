@@ -43,7 +43,7 @@ class StatsOverview extends StatsOverviewWidget
             Stat::make('Revenue', 'PKR ' . number_format((float) $revenueThisMonth, 2))
                 ->description('This month')
                 ->color('success'),
-                
+
             Stat::make('Profit', 'PKR ' . number_format((float) $profitThisMonth, 2))
                 ->description('This month')
                 ->color('warning'),
