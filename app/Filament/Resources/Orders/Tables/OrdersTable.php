@@ -10,6 +10,9 @@ use Filament\Tables\Columns\TextColumn;
 use App\Filament\Resources\Orders\OrdersResource;
 use Filament\Actions\Action;
 use Filament\Tables\Columns\SelectColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\Filter;
+use Filament\Forms\Components\DatePicker;
 
 class OrdersTable
 {
@@ -37,7 +40,24 @@ class OrdersTable
                 TextColumn::make('created_at')->label('Created At')->dateTime()->searchable()->sortable(),
             ])
             ->filters([
-                //
+                SelectFilter::make('status')
+                    ->options([
+                        'pending' => 'Pending',
+                        'completed' => 'Completed',
+                        'cancelled' => 'Cancelled',
+                    ]),
+
+                Filter::make('created_at')
+                    ->form([
+                        DatePicker::make('from'),
+                        DatePicker::make('until'),
+                    ])
+                    ->query(
+                        fn($query, array $data) =>
+                        $query
+                            ->when($data['from'], fn($q) => $q->whereDate('created_at', '>=', $data['from']))
+                            ->when($data['until'], fn($q) => $q->whereDate('created_at', '<=', $data['until']))
+                    ),
             ])
             ->recordActions([
                 Action::make('view')
