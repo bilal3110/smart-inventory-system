@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Products extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'name',
         'description',
@@ -13,7 +16,7 @@ class Products extends Model
 
     function suppliers()
     {
-        return $this->belongsToMany(Suppliers::class, 'product_supplier');
+        return $this->belongsToMany(Suppliers::class, 'product_supplier', 'product_id', 'supplier_id');
     }
 
     function purchases()

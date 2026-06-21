@@ -4,9 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Providers\InventoryService;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Orders extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'product_id',
         'customer_id',

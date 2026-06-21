@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Providers\InventoryService;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Purchases extends Model
 {
+    use HasFactory;
     protected $casts = [
         'total_weight_kg' => 'integer',
         'total_units' => 'integer',
