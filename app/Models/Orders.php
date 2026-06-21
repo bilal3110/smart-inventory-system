@@ -12,6 +12,7 @@ class Orders extends Model
         'customer_id',
         'units',
         'unit_price',
+        'status',
     ];
 
     protected $casts = [
@@ -25,13 +26,17 @@ class Orders extends Model
     protected static function booted(): void
     {
         static::saving(function (self $order): void {
-            $order->calculateTotalPrice();
-            $order->calculateCostPrice();
-            $order->calculateProfit();
+            if ($order->status === 'completed') {
+                $order->calculateTotalPrice();
+                $order->calculateCostPrice();
+                $order->calculateProfit();
+            }
         });
 
         static::created(function (self $order): void {
-            InventoryService::HandleOrder($order);
+            if ($order->status === 'completed') {
+                InventoryService::HandleOrder($order);
+            }
         });
     }
 

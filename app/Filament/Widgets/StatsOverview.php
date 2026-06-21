@@ -35,12 +35,20 @@ class StatsOverview extends StatsOverviewWidget
             ? round((($ordersThisMonth - $ordersLastMonth) / $ordersLastMonth) * 100, 1)
             : null;
 
+        $pendingOrders = Orders::query()
+            ->where('status', 'pending')
+            ->count();
+
         return [
             Stat::make('Revenue', 'PKR ' . number_format((float) $revenueThisMonth, 2))
                 ->description('This month')
                 ->color('success'),
+                
+            Stat::make('Profit', 'PKR ' . number_format((float) $profitThisMonth, 2))
+                ->description('This month')
+                ->color('warning'),
 
-            Stat::make('Orders', $ordersThisMonth)
+            Stat::make('Total Orders', $ordersThisMonth)
                 ->description(
                     $ordersChange === null
                         ? 'No orders last month'
@@ -48,9 +56,9 @@ class StatsOverview extends StatsOverviewWidget
                 )
                 ->color('primary'),
 
-            Stat::make('Profit', 'PKR ' . number_format((float) $profitThisMonth, 2))
-                ->description('This month')
-                ->color('warning'),
+            Stat::make('Pending Orders', $pendingOrders)
+                ->description('All Pending Orders')
+                ->color('primary'),
         ];
     }
 }
